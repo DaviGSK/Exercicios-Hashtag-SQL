@@ -1,0 +1,104 @@
+/*1.Declare 4 variáveis inteiras. Atribua os seguintes valores a elas: 
+valor1 = 10 
+valor2 = 5 
+valor3 = 34 
+valor4 = 7
+*/
+
+DECLARE @valor1 int,
+		@valor2 int,
+		@valor3 int,
+		@valor4 int
+SET @valor1 = 10
+SET @valor2 = 5
+SET @valor3 = 34
+SET @valor4 = 7
+
+--1.A.Crie uma nova variável para armazenar o resultado da soma entre valor1 e valor2. Chame essa variável de soma.
+
+DECLARE @Soma int
+SET @Soma = @valor1 + @valor2
+SELECT
+	@Soma
+
+--1.B.Crie uma nova variável para armazenar o resultado da subtração entre valor3 e valor 4. Chame essa variável de subtracao. 
+
+DECLARE @Subtracao int
+SET @Subtracao = @valor1 - @valor4
+SELECT
+	@Subtracao
+
+--1.C.Crie uma nova variável para armazenar o resultado da multiplicação entre o valor 1 e o valor4. Chame essa variável de multiplicacao. 
+
+DECLARE @Multiplicacao int
+SET @Multiplicacao = @valor1 * @valor4
+SELECT
+	@Multiplicacao
+
+--1.D.Crie uma nova variável para armazenar o resultado da divisão do valor3 pelo valor4. Chame essa variável de divisao. Obs: O resultado deverá estar em decimal, e não em inteiro. 
+
+DECLARE @Divisao FLOAT
+SET @Divisao = CAST(@valor3 AS FLOAT)/@valor4 
+SELECT
+	@Divisao
+
+--1.E.Arredonde o resultado da letra d) para 2 casas decimais.
+
+SELECT 
+	ROUND(@Divisao,2,0)
+
+--2.Para cada declaração das variáveis abaixo, atenção em relação ao tipo de dado que deverá ser especificado.
+--A. Declare uma variável chamada ‘produto’ e atribua o valor de ‘Celular’.
+--B. Declare uma variável chamada ‘quantidade’ e atribua o valor de 12. 
+--C. Declare uma variável chamada ‘preco’ e atribua o valor 9.99.
+--D.Declare uma variável chamada ‘faturamento’ e atribua o resultado da multiplicação entre ‘quantidade’ e ‘preco’.  
+
+DECLARE @produto VARCHAR(10),
+		@Quantidade INT,
+		@Preco FLOAT,
+		@Faturamento FLOAT
+SET @produto = 'Celular'
+SET @Quantidade = 12
+SET @Preco = 9.99
+SET @Faturamento = CAST(@Quantidade AS FLOAT) * @Preco
+
+--E.Visualize o resultado dessas 4 variáveis em uma única consulta, por meio do SELECT.
+
+SELECT
+	@produto AS 'Nome do Produto',
+	@Quantidade AS 'Quantidade',
+	@Preco AS 'Preco',
+	@Faturamento AS 'Valor total'
+
+--3.Você é responsável por gerenciar um banco de dados onde são recebidos dados externos de usuários. Em resumo, esses dados são: - Nome do usuário - Data de nascimento - Quantidade de pets que aquele usuário possui Você precisará criar um código em SQL capaz de juntar as informações fornecidas por este usuário. Para simular estes dados, crie 3 variáveis, chamadas: nome, data_nascimento e num_pets. Você deverá armazenar os valores ‘André’, ‘10/02/1998’ e 2, respectivamente.
+
+DECLARE @nome VARCHAR(20),
+		@data_de_nascimento DATETIME,
+		@num_pets INT
+SET @nome = 'André'
+SET @data_de_nascimento = '10/02/1998'
+SET @num_pets = 2
+
+SELECT
+'Meu nome é ' + CAST(@nome AS VARCHAR(10)) + ', nasci em ' + FORMAT(@data_de_nascimento, 'dd/MM/yyyy') + ' e tenho ' + CAST(@num_pets AS varchar(10)) + ' pets'
+
+--4. Você acabou de ser promovido e o seu papel será realizar um controle de qualidade sobre as lojas da empresa.  A primeira informação que é passada a você é que o ano de 2008 foi bem complicado para a empresa, pois foi quando duas das principais lojas fecharam. O seu primeiro desafio é descobrir o nome dessas lojas que fecharam no ano de 2008, para que você possa entender o motivo e mapear planos de ação para evitar que outras lojas importantes tomem o mesmo caminho. O seu resultado deverá estar estruturado em uma frase, com a seguinte estrutura: ‘As lojas fechadas no ano de 2008 foram:  ’ + nome_das_lojas 
+
+DECLARE @nomeLojas VARCHAR(50)
+SET @nomeLojas = ''
+SELECT @nomeLojas = @nomeLojas + StoreName + ', ' FROM DimStore WHERE CloseDate LIKE '%2008%'
+
+PRINT 'As Lojas fechadas no ano de 2008 foram ' + @nomeLojas
+
+--5.Você precisa criar uma consulta para mostrar a lista de produtos da tabela DimProduct para uma subcategoria específica: ‘Lamps’.  Utilize o conceito de variáveis para chegar neste resultado.
+
+DECLARE @Categoria INT
+DECLARE @NomeCategoria VARCHAR(50)
+
+SET @NomeCategoria = 'Lamps'
+SET @Categoria = (SELECT ProductSubcategoryKey FROM DimProductSubcategory WHERE ProductSubcategoryDescription = @NomeCategoria)
+
+SELECT
+	*
+FROM DimProduct
+WHERE ProductSubcategoryKey = @Categoria
