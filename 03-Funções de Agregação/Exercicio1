@@ -1,0 +1,98 @@
+--1.O gerente comercial pediu a você uma análise da Quantidade Vendida e Quantidade Devolvida para o canal de venda mais importante da empresa:  Store. Utilize uma função SQL para fazer essas consultas no seu banco de dados. Obs: Faça essa análise considerando a tabela FactSales.
+
+SELECT
+	SUM(SalesQuantity) AS 'Qtd. Vendido',
+	SUM(ReturnQuantity) AS 'Qtd. Devolvido'
+FROM
+	FactSales
+WHERE
+	channelKey = 1
+
+--2.Uma nova ação no setor de Marketing precisará avaliar a média salarial de todos os clientes da empresa, mas apenas de ocupação Professional.  Utilize um comando SQL para atingir esse resultado.
+
+SELECT
+	AVG(YearlyIncome) AS 'Média Salaial'
+FROM	
+	DimCustomer
+WHERE
+	Occupation = 'Professional'
+
+--3.Você precisará fazer uma análise da quantidade de funcionários das lojas registradas na empresa. O seu gerente te pediu os seguintes números e informações:
+/*
+A.Quantos funcionários tem a loja com mais funcionários?  
+B.Qual é o nome dessa loja? 
+*/
+
+SELECT
+	MIN(EmployeeCount)
+FROM
+	DimStore
+
+SELECT
+	StoreName
+FROM
+	DimStore
+WHERE
+	EmployeeCount = 7
+
+SELECT
+	TOP(1)
+		StoreName AS 'Nome da Loja',
+		EmployeeCount AS 'Qtd.Empregados'
+FROM
+	DimStore
+ORDER BY
+	EmployeeCount DESC
+
+--3.C.Quantos funcionários tem a loja com menos funcionários?  
+--D.Qual é o nome dessa loja? 
+
+SELECT
+	TOP(1)
+		StoreName AS 'Nome da Loja',
+		EmployeeCount AS 'Qtd.Empregados'
+FROM
+	DimStore
+WHERE
+	EmployeeCount IS NOT NULL 
+ORDER BY
+	EmployeeCount ASC
+
+--4.A área de RH está com uma nova ação para a empresa, e para isso precisa saber a quantidade total de funcionários do sexo Masculino e do sexo Feminino.    
+--A.Descubra essas duas informações utilizando o SQL.
+
+SELECT
+	COUNT(GENDER)
+FROM 
+	DimEmployee
+WHERE
+	Gender = 'F' -- = 'M' para saber se é Masculino
+
+--4.B.O funcionário e a funcionária mais antigos receberão uma homenagem. Descubra as seguintes informações de cada um deles: Nome, E-mail, Data de Contratação. 
+
+SELECT
+	TOP(1)
+		FirstName,
+		LastName,
+		EmailAddress,
+		HireDate
+FROM
+	DimEmployee
+WHERE
+	Gender = 'M'
+ORDER BY 
+	HireDate
+
+--5.Agora você precisa fazer uma análise dos produtos. Será necessário descobrir as seguintes informações: 
+/*
+A.Quantidade distinta de cores de produtos.  
+B.Quantidade distinta de marcas  
+C.Quantidade distinta de classes de produto 
+*/
+
+SELECT
+	COUNT(DISTINCT ColorName) AS 'Total de Cores',
+	COUNT(DISTINCT BrandName) AS 'Total de Marcas',
+	COUNT(DISTINCT ClassName) AS 'Total de Classes'
+FROM
+	DimProduct
