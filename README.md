@@ -1,6 +1,6 @@
-# 📊 Exercícios de SQL — Hashtag Treinamentos
+# 📊 SQL — Hashtag Treinamentos
 
-![SQL](https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=database&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-025E8C?style=for-the-badge&logo=database&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge)
 
@@ -8,114 +8,86 @@
 
 Este repositório reúne os exercícios práticos que desenvolvi durante o curso de SQL da Hashtag Treinamentos.
 
-O objetivo deste projeto é consolidar meus conhecimentos em bancos de dados relacionais, manipulação de dados e construção de consultas SQL, além de documentar minha evolução na linguagem.
+Os exercícios estão organizados por módulos, seguindo a sequência de aprendizado do curso, desde os fundamentos da linguagem SQL até conceitos avançados de programação em banco de dados.
 
-Este repositório faz parte da minha jornada de aprendizado e preparação para atuar profissionalmente na área de Análise de Dados.
+O objetivo deste repositório é documentar minha evolução, consolidar conhecimentos e desenvolver competências voltadas à área de Análise de Dados.
 
 ## 🎯 Objetivos
 
-- Desenvolver habilidades em SQL.
+- Consolidar conhecimentos em SQL.
+- Desenvolver habilidades de manipulação e consulta de dados.
 - Aprimorar o raciocínio lógico.
-- Aprender a consultar e manipular bancos de dados.
-- Resolver problemas utilizando consultas SQL.
-- Desenvolver conhecimentos aplicáveis à análise de dados.
-- Construir um portfólio profissional.
+- Trabalhar com bancos de dados relacionais.
+- Desenvolver consultas intermediárias e avançadas.
+- Construir um portfólio profissional na área de dados.
 
 ## 🛠️ Tecnologias utilizadas
 
 - SQL
+- T-SQL
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
 
-## 📚 Conhecimentos abordados
+## 📚 Conteúdo programático
 
-### Fundamentos de SQL
-- SELECT
-- FROM
-- WHERE
-- DISTINCT
-- ORDER BY
-- TOP
+### 🟢 Nível Básico
 
-### Operadores e filtros
-- Operadores de comparação
-- AND, OR e NOT
-- BETWEEN
-- IN
-- LIKE
-- IS NULL
+| Módulo | Conteúdo |
+|--------|----------|
+| 01 | Introdução ao SQL |
+| 02 | Ordenação e filtragem de dados |
+| 03 | Funções de agregação |
+| 04 | Funções de agregação e agrupamento |
 
-### Funções de agregação
-- COUNT
-- SUM
-- AVG
-- MIN
-- MAX
-- GROUP BY
-- HAVING
+### 🟡 Nível Intermediário
 
-### Manipulação de dados
-- INSERT
-- UPDATE
-- DELETE
+| Módulo | Conteúdo |
+|--------|----------|
+| 05 | Joins |
+| 06 | GROUP BY + JOIN |
+| 07 | Variáveis |
+| 08 | Manipulação de strings |
+| 09 | Funções condicionais |
+| 10 | Views |
+| 11 | CRUD |
+| 12 | Subqueries e CTEs |
 
-### Estrutura de banco de dados
-- CREATE
-- ALTER
-- DROP
-- PRIMARY KEY
-- FOREIGN KEY
+### 🔴 Nível Avançado
 
-### Funções de texto
-- CONCAT
-- REPLACE
-- UPPER
-- LOWER
-- LEN
-- SUBSTRING
+| Módulo | Conteúdo |
+|--------|----------|
+| 13 | Loops |
+| 14 | Window Functions |
+| 15 | Constraints |
+| 16 | Sequences |
+| 17 | Transactions |
+| 18 | Functions |
+| 19 | Stored Procedures |
 
-### Funções de data
-- GETDATE
-- DATEADD
-- DATEDIFF
-- DATEPART
-- YEAR
-- MONTH
-- DAY
-
-### Estruturas condicionais
-- CASE WHEN
-- IF...ELSE
-
-### Relacionamento entre tabelas
-- INNER JOIN
-- LEFT JOIN
-- RIGHT JOIN
-- FULL OUTER JOIN
-
-### Consultas avançadas
-- Subqueries
-- CTEs
-- UNION
-- UNION ALL
-- Views
-- Window Functions
-
-## 📂 Estrutura do repositório
+## 📂 Estrutura do projeto
 
 ```text
 SQL-Hashtag-Treinamentos/
-│
-├── README.md
-├── 01-Fundamentos/
-├── 02-Filtros/
-├── 03-Agregacoes/
-├── 04-Manipulacao-de-Dados/
-├── 05-Funcoes-de-Texto/
-├── 06-Funcoes-de-Data/
-├── 07-Condicionais/
-├── 08-Joins/
-└── 09-Consultas-Avancadas/
+├── 01-introducao-ao-sql/
+├── 02-ordenacao-e-filtros/
+├── 03-funcoes-de-agregacao/
+├── 04-agregacao-e-agrupamento/
+├── 05-joins/
+├── 06-group-by-e-join/
+├── 07-variaveis/
+├── 08-manipulacao-de-strings/
+├── 09-funcoes-condicionais/
+├── 10-views/
+├── 11-crud/
+├── 12-subqueries-e-ctes/
+├── 13-loops/
+├── 14-window-functions/
+├── 15-constraints/
+├── 16-sequences/
+├── 17-transactions/
+├── 18-functions/
+├── 19-stored-procedures/
+└── README.md
 ```
 
 ## 🚀 Como executar os exercícios
@@ -123,45 +95,45 @@ SQL-Hashtag-Treinamentos/
 1. Clone este repositório.
 2. Instale o Microsoft SQL Server.
 3. Instale o SQL Server Management Studio (SSMS).
-4. Abra os arquivos com extensão `.sql`.
-5. Configure o banco de dados utilizado nos exercícios.
-6. Execute as consultas e analise os resultados.
+4. Abra o arquivo `.sql` desejado.
+5. Configure o banco de dados necessário.
+6. Execute as consultas.
 
-## 🎓 Aprendizados
+## 🧠 Competências desenvolvidas
 
-Durante o desenvolvimento dos exercícios, aprimorei minha capacidade de:
-
-- Extrair informações de bancos de dados.
-- Filtrar e organizar registros.
-- Realizar cálculos e agregações.
-- Relacionar tabelas.
-- Manipular informações.
-- Resolver problemas utilizando SQL.
-- Preparar dados para análises.
+- Consulta e filtragem de dados.
+- Manipulação de registros.
+- Relacionamento entre tabelas.
+- Agrupamento e agregação de informações.
+- Tratamento de strings.
+- Utilização de estruturas condicionais.
+- Construção de consultas avançadas.
+- Criação de funções e procedimentos armazenados.
+- Gerenciamento de transações.
+- Aplicação de restrições de integridade.
 
 ## 📖 Fonte de aprendizado
 
-Curso de SQL — Hashtag Treinamentos.
+- [Hashtag Treinamentos](https://www.hashtagtreinamentos.com/)
 
-Os exercícios foram desenvolvidos para fins educacionais, como parte da minha prática e evolução na linguagem SQL.
+Os códigos disponibilizados neste repositório correspondem às minhas próprias soluções dos exercícios realizados durante o curso, com finalidade educacional.
 
 ## 📈 Próximos passos
 
-- [ ] Desenvolver projetos independentes utilizando SQL.
-- [ ] Aprofundar conhecimentos em consultas avançadas.
-- [ ] Aprender técnicas de otimização de consultas.
+- [x] Concluir o curso de SQL.
+- [ ] Desenvolver projetos autorais em SQL.
+- [ ] Aprofundar conhecimentos em modelagem de dados.
+- [ ] Estudar otimização de consultas.
 - [ ] Integrar SQL com Python.
-- [ ] Desenvolver projetos de Análise de Dados.
-- [ ] Criar dashboards utilizando Power BI.
+- [ ] Desenvolver dashboards no Power BI.
+- [ ] Construir projetos completos de Análise de Dados.
 
 ## 👨‍💻 Sobre mim
 
-Estudante de tecnologia com foco em Análise de Dados, buscando desenvolver competências em SQL, Python e ferramentas de análise de dados.
+Estudante de tecnologia com foco em Análise de Dados, desenvolvendo competências em SQL, Python e ferramentas de análise.
 
-Atualmente, busco oportunidades de estágio na área de dados, com o objetivo de aplicar meus conhecimentos em projetos reais e continuar evoluindo profissionalmente.
+Busco oportunidades de estágio na área de dados para aplicar meus conhecimentos, adquirir experiência profissional e continuar evoluindo tecnicamente.
 
-## 🤝 Contribuições
+## 🤝 Feedback
 
-Sugestões, melhorias e feedbacks são bem-vindos!
-
-⭐ Se este repositório foi útil para você, considere deixar uma estrela.
+Sugestões, correções e melhorias são bem-vindas!
